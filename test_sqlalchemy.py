@@ -1,6 +1,7 @@
 """Basic SQLAlchemy tests."""
 import pytest
 from sqlalchemy import create_engine, MetaData, Table, Column, Integer, String
+from sqlalchemy import insert
 
 
 def test_create_engine():
@@ -18,3 +19,18 @@ def test_metadata_table():
     )
     assert t.name == "users"
     assert len(t.c) == 2
+
+
+def test_create_all_insert():
+    engine = create_engine("sqlite:///:memory:")
+    metadata = MetaData()
+    users = Table(
+        "users",
+        metadata,
+        Column("id", Integer, primary_key=True),
+        Column("name", String(50)),
+    )
+    metadata.create_all(engine)
+    with engine.connect() as conn:
+        conn.execute(insert(users), {"id": 1, "name": "alice"})
+        conn.commit()
