@@ -1,7 +1,15 @@
 """Basic SQLAlchemy tests."""
 import pytest
-from sqlalchemy import create_engine, MetaData, Table, Column, Integer, String
-from sqlalchemy import insert, select
+from sqlalchemy import (
+    create_engine,
+    MetaData,
+    Table,
+    Column,
+    Integer,
+    String,
+    insert,
+    select,
+)
 
 
 def test_create_engine():
